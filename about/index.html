@@ -1,15 +1,100 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>About</title>
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/styles.css">
+    <meta
+      name="description"
+      content="About Split the Bill — how the fair-share calculation works and why nothing you type ever leaves your device."
+    />
+    <title>About — Split the Bill</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
   </head>
   <body>
-    <h1>About</h1>
-    <p><a href="/">Back home</a></p>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">🧾</span>
+        <span class="brand-name">Split the Bill</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <main id="main" class="prose">
+      <article class="card">
+        <h1>About Split the Bill</h1>
+        <p class="muted">
+          A tiny calculator for groups of friends on holiday or away for the
+          weekend. One or two people pick up the bill — this works out who owes
+          who, fairly and quickly.
+        </p>
+
+        <h2>How it works</h2>
+        <ol>
+          <li>Tell it how many people or groups are sharing the bill.</li>
+          <li>Enter the bill total, before tip.</li>
+          <li>
+            Choose a suggested tip (5%, 10% or 15%) or type the exact amount you
+            left.
+          </li>
+          <li>Enter how much each person actually paid.</li>
+          <li>
+            See the smallest set of repayments that settles everyone up.
+          </li>
+        </ol>
+
+        <h2>The fair-share maths</h2>
+        <p>
+          The grand total is the bill plus the tip. Everyone's
+          <strong>fair share</strong> is that total divided equally between the
+          people or groups. Each person's <strong>balance</strong> is what they
+          paid minus their share:
+        </p>
+        <ul>
+          <li>A <em>positive</em> balance means they are owed money.</li>
+          <li>A <em>negative</em> balance means they owe money.</li>
+        </ul>
+        <p>
+          To settle up, the app matches the people who owe the most to the people
+          who are owed the most, one transfer at a time, until everyone is square.
+          That keeps the number of payments as small as possible — often just one
+          or two.
+        </p>
+
+        <h2>A quick example</h2>
+        <p class="muted">
+          Four friends, a €120 bill and a €12 tip — €132 in total, so €33 each.
+          Anna paid the whole €132. Each of the other three owes Anna €33.
+        </p>
+
+        <h2>Your privacy</h2>
+        <p>
+          Everything runs in your browser. There is no account, no server and no
+          tracking — the numbers you type never leave your device. Close the tab
+          and they're gone.
+        </p>
+
+        <h2>Built with</h2>
+        <p>
+          Plain HTML, CSS and JavaScript — no framework and no build step. It's
+          hosted on
+          <a href="https://pages.cloudflare.com/" rel="noopener">Cloudflare Pages</a>
+          as a set of static files.
+        </p>
+
+        <p style="margin-top: 1.5rem">
+          <a href="/">← Back to the calculator</a>
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Split the Bill — a tiny, private calculator.</p>
+    </footer>
   </body>
 </html>
