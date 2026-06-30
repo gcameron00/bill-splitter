@@ -1,17 +1,224 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Home</title>
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/styles.css">
+    <meta
+      name="description"
+      content="Split a restaurant bill fairly between friends. Add the total, the tip and who paid — see who owes who at a glance."
+    />
+    <title>Split the Bill</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
     <script defer src="/assets/js/main.js"></script>
   </head>
   <body>
-    <h1>It works 🎉</h1>
-    <p>This site is deployed using Cloudflare Pages.</p>
-    <p><a href="/about/">About</a></p>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">🧾</span>
+        <span class="brand-name">Split the Bill</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+
+    <main id="main" class="app">
+      <!-- Progress indicator -->
+      <ol class="steps" aria-label="Progress">
+        <li class="steps__item" data-step-dot="1"><span>People</span></li>
+        <li class="steps__item" data-step-dot="2"><span>Total</span></li>
+        <li class="steps__item" data-step-dot="3"><span>Tip</span></li>
+        <li class="steps__item" data-step-dot="4"><span>Paid</span></li>
+        <li class="steps__item" data-step-dot="5"><span>Result</span></li>
+      </ol>
+
+      <form id="bill-form" novalidate>
+        <!-- Step 1: How many people / groups -->
+        <section class="card step" data-step="1" hidden>
+          <h1 class="step__title">Who's splitting?</h1>
+          <p class="step__lead">
+            How many people or groups are sharing this bill?
+          </p>
+
+          <div class="field">
+            <label for="people-count">Number of people / groups</label>
+            <div class="stepper">
+              <button
+                type="button"
+                class="stepper__btn"
+                data-count-decrement
+                aria-label="Decrease"
+              >
+                −
+              </button>
+              <input
+                id="people-count"
+                name="people-count"
+                type="number"
+                inputmode="numeric"
+                min="2"
+                max="50"
+                value="2"
+                required
+              />
+              <button
+                type="button"
+                class="stepper__btn"
+                data-count-increment
+                aria-label="Increase"
+              >
+                +
+              </button>
+            </div>
+            <p class="field__hint">A "group" can be a couple or a family paying together.</p>
+          </div>
+
+          <div class="step__actions">
+            <span></span>
+            <button type="button" class="btn btn--primary" data-next>
+              Continue
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 2: Total amount -->
+        <section class="card step" data-step="2" hidden>
+          <h1 class="step__title">What's the total?</h1>
+          <p class="step__lead">Enter the bill amount, before tip.</p>
+
+          <div class="field">
+            <label for="bill-total">Bill total</label>
+            <div class="money-input">
+              <span class="money-input__symbol" data-currency-symbol>€</span>
+              <input
+                id="bill-total"
+                name="bill-total"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                required
+              />
+            </div>
+            <p class="field__hint">
+              Currency:
+              <select id="currency" name="currency" class="inline-select">
+                <option value="€" selected>€ Euro</option>
+                <option value="£">£ Pound</option>
+                <option value="$">$ Dollar</option>
+                <option value="CHF">CHF Franc</option>
+                <option value="kr">kr Krona</option>
+              </select>
+            </p>
+          </div>
+
+          <div class="step__actions">
+            <button type="button" class="btn btn--ghost" data-prev>Back</button>
+            <button type="button" class="btn btn--primary" data-next>
+              Continue
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 3: Tip -->
+        <section class="card step" data-step="3" hidden>
+          <h1 class="step__title">Add a tip?</h1>
+          <p class="step__lead">
+            Tipping is optional in much of Europe — round up if the service was
+            good.
+          </p>
+
+          <div class="field">
+            <span class="field__label">Suggested tip</span>
+            <div class="tip-options" role="group" aria-label="Suggested tip">
+              <button type="button" class="chip" data-tip-percent="0">No tip</button>
+              <button type="button" class="chip" data-tip-percent="5">5%</button>
+              <button type="button" class="chip" data-tip-percent="10">10%</button>
+              <button type="button" class="chip" data-tip-percent="15">15%</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tip-amount">Actual tip</label>
+            <div class="money-input">
+              <span class="money-input__symbol" data-currency-symbol>€</span>
+              <input
+                id="tip-amount"
+                name="tip-amount"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+              />
+            </div>
+            <p class="field__hint" data-tip-summary>
+              Pick a suggestion or type the exact tip you left.
+            </p>
+          </div>
+
+          <div class="step__actions">
+            <button type="button" class="btn btn--ghost" data-prev>Back</button>
+            <button type="button" class="btn btn--primary" data-next>
+              Continue
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 4: Who paid what -->
+        <section class="card step" data-step="4" hidden>
+          <h1 class="step__title">Who paid?</h1>
+          <p class="step__lead">
+            Enter how much each person or group put towards the bill. Usually one
+            or two people cover it.
+          </p>
+
+          <div class="payers" data-payers><!-- rows injected by JS --></div>
+
+          <p class="paid-summary" data-paid-summary></p>
+
+          <div class="step__actions">
+            <button type="button" class="btn btn--ghost" data-prev>Back</button>
+            <button type="button" class="btn btn--primary" data-next>
+              See who owes who
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 5: Result -->
+        <section class="card step" data-step="5" hidden>
+          <h1 class="step__title">Settle up</h1>
+          <p class="step__lead" data-result-lead></p>
+
+          <div class="summary" data-summary><!-- totals injected by JS --></div>
+
+          <ul class="settlements" data-settlements><!-- transfers injected --></ul>
+
+          <details class="balances">
+            <summary>Per-person breakdown</summary>
+            <div class="balances__body" data-balances></div>
+          </details>
+
+          <div class="step__actions">
+            <button type="button" class="btn btn--ghost" data-prev>Back</button>
+            <button type="button" class="btn btn--primary" data-restart>
+              Start over
+            </button>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Split the Bill — a tiny, private calculator. Nothing you type ever leaves
+        your device. <a href="/about/">Learn more</a>.
+      </p>
+    </footer>
   </body>
 </html>
